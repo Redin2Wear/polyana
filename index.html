@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Поляна Пыжиков</title>
+<link rel="stylesheet" href="style.css">
+<svg id="world" viewBox="0 0 1600 900" aria-label="Поляна"></svg>
+<div id="hud">
+  <span id="bag"></span>
+  <span><button id="time">Ночь</button> <button id="mute">Звук: вкл</button> <button id="edit">Мой Пыжик</button></span>
+</div>
+<p id="say" aria-live="polite"></p>
+<div id="creator">
+  <h1>Поляна Пыжиков</h1>
+  <input id="name" maxlength="14" aria-label="Имя Пыжика" placeholder="Имя Пыжика">
+  <div id="colors"></div>
+  <button id="enter">Войти на поляну</button>
+</div>
+<div id="rotate">Поверните телефон горизонтально</div>
+<script src="sound.js"></script>
+<script src="scene.js"></script>
+<script src="pet.js"></script>
+<script src="creator.js"></script>

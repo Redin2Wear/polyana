@@ -19,7 +19,7 @@ $('edit').onclick=()=>{$('creator').hidden=false};
 function setTime(isNight){
   night=isNight;step=0;sky(night);
   flies.style.display=night?'':'none';
-  ground.style.filter=actors.style.filter=night?'brightness(.65)':'';
+  actors.style.filter=night?'brightness(.7) saturate(.8)':'';
   $('time').textContent=night?'День':'Ночь';
 }
 $('time').onclick=()=>setTime(!night);

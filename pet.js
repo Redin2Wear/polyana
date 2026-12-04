@@ -10,7 +10,7 @@ const inner=group(PET,pet);
 const tag=el('text',{x:0,y:-128,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#fff',stroke:'#0008','stroke-width':4,'paint-order':'stroke'},pet);
 const pos={x:800,y:760}; let target=null, onArrive=null, sitting=false, jobs=[];
 function place(hop=0){
-  const lift=sitting?42:hop;
+  const lift=sitting?50:hop;
   pet.setAttribute('transform',`translate(${pos.x} ${pos.y-lift})`);
   inner.setAttribute('transform','scale(.55) translate(-150 -240)');
   pet.dataset.y=pos.y+1;
@@ -33,7 +33,7 @@ function stopActions(){jobs.forEach(clearTimeout);jobs=[];sitting=false;bite=fal
 
 function inside(x,y){let hit=false;for(let i=0,j=EDGE.length-1;i<EDGE.length;j=i++){const [a,b]=EDGE[i],[c,d]=EDGE[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit}return hit}
 // костёр и пруд обходим стороной
-const BLOCKS=[[710,565,100,48],[1175,540,190,98]];
+const BLOCKS=[[710,565,100,48],[1243,481,240,122]];
 function walk(x,y,then){stopActions();say('');target={x,y};onArrive=then||null}
 let prev=0;
 function frame(t){

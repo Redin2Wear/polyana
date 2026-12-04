@@ -24,4 +24,8 @@ function setTime(isNight){
 }
 $('time').onclick=()=>setTime(!night);
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Звук: выкл':'Звук: вкл'};
+const root=document.documentElement;
+if(!root.requestFullscreen)$('full').hidden=true;
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();if(p)p.catch(()=>say('Полный экран здесь недоступен'))};
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Свернуть':'На весь экран');
 setTime(false);apply();

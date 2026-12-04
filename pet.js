@@ -14,8 +14,17 @@ function place(hop=0){
   pet.setAttribute('transform',`translate(${pos.x} ${pos.y-lift})`);
   inner.setAttribute('transform','scale(.55) translate(-150 -240)');
   pet.dataset.y=pos.y+1;
+  camera();
   [...actors.children].sort((a,b)=>a.dataset.y-b.dataset.y).forEach((n,i)=>{if(actors.children[i]!==n)actors.insertBefore(n,actors.children[i])});
 }
+const touch=matchMedia('(pointer:coarse)');
+function camera(){
+  if(!touch.matches){world.setAttribute('viewBox','0 0 1600 900');return}
+  const w=1000, h=w*innerHeight/innerWidth;
+  const x=Math.max(0,Math.min(1600-w,pos.x-w/2)), y=Math.max(0,Math.min(900-h,pos.y-60-h/2));
+  world.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);
+}
+addEventListener('resize',camera);
 function say(text){document.getElementById('say').textContent=text}
 function bag(){document.getElementById('bag').textContent=`🍓 ${data.berries}  🍄 ${data.mushrooms}  🐟 ${data.fish}  🍢 ${data.cooked}`}
 function later(fn,ms){jobs.push(setTimeout(fn,ms))}

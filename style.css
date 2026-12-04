@@ -3,6 +3,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#4d7650;color:#fff;fon
 .thing{cursor:pointer}
 #hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:start;gap:8px;pointer-events:none}
 #hud>*{pointer-events:auto}
+#hud button{padding:8px 10px}
 #bag{background:#0007;padding:8px 12px;border-radius:12px}
 button{font:700 15px system-ui;border:0;border-radius:12px;padding:9px 14px;background:#fff;color:#2b2340;cursor:pointer}
 #say{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);margin:0;background:#0009;padding:8px 16px;border-radius:14px;white-space:nowrap;max-width:94%;overflow:hidden}

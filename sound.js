@@ -2,7 +2,7 @@
 let ctx=null, muted=false, night=false, step=0, nextNote=0;
 function startAudio(){
   const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
-  if(!ctx){ctx=new AC(); nextNote=ctx.currentTime; setInterval(music,100); setInterval(crackle,170)}
+  if(!ctx){ctx=new AC(); nextNote=ctx.currentTime; setInterval(music,100)}
   ctx.resume();
 }
 function tone(freq,at,len,type='triangle',vol=.1){
@@ -27,12 +27,5 @@ function music(){
     else{tone(hz(chord[i]),nextNote,.8,'triangle',.08); nextNote+=.3}
     step++;
   }
-}
-function crackle(){
-  if(!ctx||muted||Math.random()>.5)return;
-  const n=Math.floor(ctx.sampleRate*.02), buf=ctx.createBuffer(1,n,ctx.sampleRate), d=buf.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
-  const src=ctx.createBufferSource(), g=ctx.createGain(); src.buffer=buf; g.gain.value=.05;
-  src.connect(g).connect(ctx.destination); src.start();
 }
 function notes(list,gap,len,type,vol){if(!ctx)return;list.forEach((n,i)=>tone(hz(n),ctx.currentTime+i*gap,len,type,vol))}
